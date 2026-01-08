@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Campañas | ReciclaApp</title>
+    <style>
+        :root { --primary: #2ecc71; --dark: #1b5e20; --bg: #f5f7fa; }
+        body { font-family: 'Inter', sans-serif; margin: 0; background: linear-gradient(135deg, #f5f7fa 0%, #d6e0f0 100%); min-height: 100vh; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        
+        .header { background: white; padding: 20px 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-back { text-decoration: none; color: var(--dark); font-weight: bold; }
+
+        .campañas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .campana-card { background: white; border-radius: 25px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); border-top: 8px solid var(--primary); transition: 0.3s; }
+        .campana-card:hover { transform: translateY(-10px); }
+
+        .btn-unirse { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 12px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .btn-bloqueado { background: #bdc3c7 !important; cursor: not-allowed; }
+
+        
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); }
+        .modal-content { background: white; margin: 10% auto; padding: 30px; border-radius: 20px; width: 350px; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="{{ url_for('index') }}" class="btn-back">← Volver</a>
+            <h2 style="margin:0; color: var(--dark);">📢 Campañas Activas</h2>
+        </div>
+
+        <div class="campañas-grid">
+            <div class="campana-card">
+                <h3>🧴 Operación PET</h3>
+                <p>Meta: Recolectar 500kg para el CECyTEM.</p>
+                <button class="btn-unirse" id="btn-1" onclick="abrirRegistro('Operación PET')">Participar ahora</button>
+            </div>
+            <div class="campana-card">
+                <h3>📦 Recicla Papel</h3>
+                <p>Donación de cuadernos y libros usados.</p>
+                <button class="btn-unirse" id="btn-2" onclick="abrirRegistro('Recicla Papel')">Unirme al reto</button>
+            </div>
+            <div style="display: flex; justify-content: center; align-items: flex-start; gap: 30px; margin: 20px 0;">
+
+    <div style="text-align: center; margin: 20px 0;">
+    <img src="{{ url_for('static', filename='images/Campaña.jpg') }}" alt="Imagen de Campaña " 
+    style="width: 700%; max-width: 600px; height: auto; display: block; margin: 0 auto; border-radius: 15px;">
+
+        
+    </div>
+
+    
+    </div>
+
+</div>
+    </div>
+
+</div>
+    </div>
+
+    <div id="modalRegistro" class="modal">
+        <div class="modal-content">
+            <h3 id="tituloCampana">Registro</h3>
+            <input type="text" id="nombreUser" placeholder="Tu nombre">
+            <input type="number" id="edadUser" placeholder="Tu edad">
+            <button class="btn-unirse" onclick="confirmarRegistro()">Confirmar</button>
+            <p onclick="cerrarModal()" style="cursor:pointer; color:red; margin-top:15px;">Cancelar</p>
+        </div>
+            
+    </div>
+
+    <script>
+        
+        const STORAGE_KEY = "registro_recicla_app_{{ current_user.username }}";
+        window.onload = function() { verificarEstado(); };
+        function abrirRegistro(n) {
+            if(localStorage.getItem(STORAGE_KEY)) return alert("¡Ya estás participando en una!");
+            document.getElementById('tituloCampana').innerText = n;
+            document.getElementById('modalRegistro').style.display = "block";
+        }
+        function cerrarModal() { document.getElementById('modalRegistro').style.display = "none"; }
+        function confirmarRegistro() {
+            const d = { n: document.getElementById('nombreUser').value, c: document.getElementById('tituloCampana').innerText };
+            if(!d.n) return;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+            location.reload();
+        }
+        function verificarEstado() {
+            const reg = localStorage.getItem(STORAGE_KEY);
+            if(reg) {
+                const data = JSON.parse(reg);
+                document.querySelectorAll('.btn-unirse').forEach(b => {
+                    b.classList.add('btn-bloqueado');
+                    b.innerText = "Registrado en " + data.c;
+                });
+            }
+        }
+    </script>
+</body>
+</html>

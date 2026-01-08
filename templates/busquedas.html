@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnoCode Solutions - Gestión de Reciclaje</title>
+    <style>
+        :root { --verde-principal: #2ecc71; --verde-oscuro: #27ae60; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        
+        .header-logo { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; border-bottom: 2px solid var(--verde-principal); padding-bottom: 15px; }
+        
+        
+        .card { background: #fff; border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; width: calc(33% - 15px); margin-right: 5px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: bold; text-decoration: none; }
+        .btn-verde { background-color: var(--verde-principal); }
+        .btn-verde:hover { background-color: var(--verde-oscuro); }
+        .btn-rojo { background-color: #e74c3c; font-size: 0.9em; }
+
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #f9f9f9; color: #333; }
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-logo">
+        <img src="{{ url_for('static', filename='images/Innocode Solutions Logo.jpeg') }}" alt="Logo" style="height: 60px; width: auto;">
+        <h1 style="margin:0; color: var(--verde-oscuro);">InnoCode <span style="color: #333;">Solutions</span></h1>
+    </div>
+
+    <h2>📦 Registrar Nuevo Punto de Reciclaje</h2>
+    <div class="card">
+        <form action="{{ url_for('agregar_centro') }}" method="POST" style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <input type="text" name="nombre" placeholder="Nombre del lugar" required style="flex: 1;">
+            <input type="text" name="material" placeholder="¿Qué reciben? (PET, Cartón...)" required style="flex: 1;">
+            <input type="text" name="direccion" placeholder="Calle y Colonia" required style="flex: 1;">
+            <button type="submit" class="btn btn-verde">Guardar</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h2>🔍 Buscador de Centros</h2>
+    <form method="POST" action="{{ url_for('busquedas') }}" style="margin-bottom: 20px;">
+        <input type="text" name="query" placeholder="Buscar por material o nombre..." value="{{ termino }}" style="width: 70%;">
+        <button type="submit" class="btn" style="background: #34495e;">Buscar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Lugar</th>
+                <th>Materiales</th>
+                <th>Dirección</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for centro in resultados %}
+            <tr>
+                <td><strong>{{ centro.nombre }}</strong></td>
+                <td><span style="color: var(--verde-oscuro);">{{ centro.material }}</span></td>
+                <td>{{ centro.direccion }}</td>
+                <td>
+                    <a href="{{ url_for('eliminar_centro', id=centro.id) }}" 
+                       class="btn btn-rojo" 
+                       onclick="return confirm('¿Eliminar este registro?')">Borrar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: #888;">No hay centros registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="{{ url_for('index') }}" style="color: var(--verde-oscuro); font-weight: bold; text-decoration: none;">← Volver al Panel Principal</a>
+    </div>
+    <div style="text-align: center; margin: 20px 0;">
+    <img src="{{ url_for('static', filename='images/busqueda.webp') }}" alt="Imagen de Búsqueda" 
+    style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto; border-radius: 15px;">
+         
+</div>
+
+</body>
+</html>

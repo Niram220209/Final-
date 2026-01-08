@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReciclaApp - ¿Qué Podemos Hacer?</title>
+    
+    <style>
+        
+        :root {
+            --color-primary: #4CAF50; 
+            --color-secondary: #8BC34A; 
+            --color-text-dark: #333;
+            --color-text-light: #fff;
+            --color-background-light: #f4f4f4;
+            --color-background-dark: #1e1e1e;
+            --color-border: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-background-light);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        
+        .sidebar {
+            width: 250px;
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            text-align: center;
+            padding: 10px 0 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .main-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-item a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--color-text-light);
+            border-left: 5px solid transparent;
+            transition: background-color 0.3s, border-left-color 0.3s;
+        }
+
+        .menu-item a:hover {
+            background-color: var(--color-secondary);
+        }
+        
+        
+        .menu-item.active-hacer a {
+            background-color: var(--color-secondary);
+            border-left-color: white;
+            font-weight: bold;
+        }
+
+        .user-info, .session-actions {
+            padding: 15px 20px;
+            margin-top: auto; 
+        }
+
+        .logout-link {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--color-text-light);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .logout-link:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+       
+        .content-area {
+            flex-grow: 1;
+            padding: 30px;
+        }
+
+        .content-header h2 {
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 10px;
+        }
+
+        .main-content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-title {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+       
+        .consejos-list {
+            margin-top: 20px;
+        }
+
+        .consejo-item {
+            margin-bottom: 30px;
+            padding-left: 15px;
+            border-left: 3px solid var(--color-secondary);
+        }
+
+        .consejo-item h3 {
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .consejo-item ul {
+            list-style: disc;
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .tip-box {
+            background-color: #e8f5e9; 
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid var(--color-secondary);
+            margin-top: 15px;
+        }
+
+        
+        .flash-message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .flash-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .flash-message.danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+    </head>
+<body>
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo">
+                <p>ReciclaApp</p>
+            </div>
+            <nav class="main-menu">
+                <ul>
+                    <li class="menu-item"><a href="{{ url_for('index') }}">¿Qué es? (Reciclaje inteligente)</a></li>
+                    <li class="menu-item"><a href="{{ url_for('como_se_produce') }}">¿Cómo se produce?</a></li>
+                    <li class="menu-item active-hacer"><a href="{{ url_for('que_podemos_hacer') }}">¿Qué podemos hacer?</a></li>
+                    <li class="menu-item"><a href="{{ url_for('mapa_contenedores') }}">Mapa de Contenedores</a></li>
+                    <li class="menu-item"><a href="{{ url_for('campanas') }}">Campañas a Apoyar</a></li>
+                    <li class="menu-item"><a href="{{ url_for('juego_dinamico') }}">Juego Dinámico</a></li>
+                    <li class="menu-item"><a href="{{ url_for('busquedas') }}">Tipos de Reciclaje (Busquedas)</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <p>Usuario: {{ current_user.username }}</p> 
+            </div>
+            <div class="session-actions">
+                <a href="{{ url_for('logout') }}" class="logout-link">Cerrar Sesión</a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <header class="content-header">
+                <h2>Acciones Diarias</h2>
+            </header>
+            
+            <section class="main-content">
+                <h1 class="page-title">Pequeños Cambios, Gran Impacto</h1>
+                
+                <p>El poder de hacer una diferencia comienza en casa. Implementa estos sencillos consejos en tu vida diaria para mejorar tu huella ambiental.</p>
+
+                <div class="consejos-list">
+                    
+                    <div class="consejo-item">
+                        <h3>1. Reducir y Reutilizar Primero</h3>
+                        <p>El mejor residuo es el que no se genera. Antes de reciclar, piensa en cómo evitar el consumo.</p>
+                        <ul>
+                            <li>Usa bolsas de tela y botellas reutilizables.</li>
+                            <li>Compra productos duraderos y de segunda mano.</li>
+                            <li>Repara objetos antes de desecharlos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="consejo-item">
+                        <h3>2. Separación de Residuos en Casa</h3>
+                        <p>La clasificación correcta es el paso más importante para que el reciclaje funcione.</p>
+                        <ul>
+                            <li>Ten contenedores separados para orgánicos, inorgánicos, y vidrio.</li>
+                            <li>Lava y seca los envases antes de depositarlos (especialmente latas y plásticos).</li>
+                            <li>Revisa la sección de <a href="{{ url_for('busquedas') }}" style="color: var(--color-primary);">Tipos de Reciclaje</a> si tienes dudas.</li>
+                        </ul>
+                    </div>
+
+                    <div class="consejo-item">
+                        <h3>3. Gestión de Residuos Especiales</h3>
+                        <p>Ciertos materiales requieren un manejo especial y nunca deben ir a la basura común.</p>
+                        <ul>
+                            <li>Las pilas y baterías deben llevarse a puntos de acopio específicos (¡Ayuda a la campaña de Pilas Seguras!).</li>
+                            <li>Aceite de cocina usado: no lo viertas por el desagüe. Guárdalo y llévalo a un centro de reciclaje.</li>
+                            <li>Medicamentos caducados: devuélvelos a la farmacia.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    **Tip Extra:** ¿Sabías que con ReciclaApp puedes encontrar dónde llevar esos residuos especiales? ¡Usa el **Mapa de Contenedores**!
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>

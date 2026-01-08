@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué es el Reciclaje? | InnoCode Solutions</title>
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --dark: #1b5e20;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #d6e0f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 900px; margin: 40px auto; padding: 20px; }
+
+        .content-box {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        h1 { color: var(--dark); border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
+        
+        .highlight {
+            background: #e8faf0;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover { background-color: var(--dark); transform: scale(1.05); }
+
+        .cycle-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="content-box">
+        <h1>♻️ ¿Qué es el Reciclaje?</h1>
+        
+        <p>El reciclaje es el proceso de recolectar y transformar materiales de desecho en nuevos productos. Este ciclo evita el desuso de materiales potencialmente útiles y reduce el consumo de nueva materia prima.</p>
+
+        <div class="highlight">
+            <strong>¿Por qué es importante en Chimalhuacán?</strong>
+            <p>Implementar soluciones tecnológicas como <strong>InnoCode</strong> ayuda a gestionar mejor los residuos sólidos, disminuyendo la contaminación del suelo y extendiendo la vida útil de los rellenos sanitarios locales.</p>
+        </div>
+
+        <h3>El proceso de las 3R:</h3>
+        <div class="cycle-info">
+            <div class="step-card">
+                <h2 style="color: #e67e22;">Reducir</h2>
+                <p>Generar menos basura desde el inicio.</p>
+            </div>
+            <div class="step-card">
+                <h2 style="color: #3498db;">Reutilizar</h2>
+                <p>Darle un segundo uso a los objetos.</p>
+            </div>
+            <div class="step-card">
+                <h2 style="color: #2ecc71;">Reciclar</h2>
+                <p>Transformar el residuo en materia prima.</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="btn-back">⬅️ Volver al Panel</a>
+    </div>
+</div>
+
+</body>
+</html>

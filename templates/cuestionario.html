@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reto ReciclaApp | Trivia</title>
+    <style>
+        :root { --primary: #2ecc71; --dark: #1b5e20; --bg: #f5f7fa; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; margin: 0; 
+            background: linear-gradient(135deg, #1b5e20 0%, #2ecc71 100%); 
+            min-height: 100vh; display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; padding: 20px; color: white;
+        }
+
+        
+        .score-container {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px);
+            padding: 20px 40px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3);
+            margin-bottom: 30px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .score-number { font-size: 2.5em; font-weight: bold; display: block; }
+
+        
+        .quiz-card {
+            background: white; color: #333; padding: 40px; border-radius: 30px;
+            width: 100%; max-width: 550px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center; position: relative;
+        }
+
+        .question-counter { color: #888; font-size: 0.9em; margin-bottom: 10px; font-weight: bold; }
+        
+        h2 { margin-top: 0; line-height: 1.4; color: var(--dark); min-height: 80px; }
+
+        
+        .options-grid { display: grid; gap: 12px; margin-top: 20px; }
+
+        .btn-option {
+            background: #f8f9fa; border: 2px solid #eee; padding: 16px;
+            border-radius: 15px; cursor: pointer; font-size: 1.05em;
+            transition: all 0.2s ease; font-family: inherit; font-weight: 500;
+            color: #444;
+        }
+
+        .btn-option:hover { 
+            background: #e8faf0; border-color: var(--primary); 
+            transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-option:active { transform: scale(0.98); }
+
+        
+        #final-screen { display: none; }
+        .restart-btn {
+            background: var(--primary); color: white; border: none;
+            padding: 15px 30px; border-radius: 12px; font-weight: bold;
+            cursor: pointer; font-size: 1em; margin-top: 20px;
+        }
+
+        .back-link { margin-top: 30px; color: white; text-decoration: none; opacity: 0.8; font-size: 0.9em; }
+        .back-link:hover { opacity: 1; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="score-container">
+        <span class="score-number" id="puntos">0</span>
+        <small>PUNTOS ACUMULADOS</small>
+    </div>
+
+    <div class="quiz-card">
+        <div id="quiz-box">
+            <div class="question-counter">PREGUNTA <span id="current-idx">1</span> DE 10</div>
+            <h2 id="question-text">Cargando desafío...</h2>
+            <div class="options-grid" id="options-container">
+                </div>
+        </div>
+
+        <div id="final-screen">
+            <h1 id="final-title">¡Fin del Juego!</h1>
+            <p id="final-msg" style="font-size: 1.2em; color: #555;"></p>
+            <button class="restart-btn" onclick="location.reload()">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">← Abandonar y volver al panel</a>
+        <div style="text-align: center; margin: 20px 0;">
+    <img src="{{ url_for('static', filename='images/cuestionario.webp') }}" alt="Imagen de cuestionario " 
+    style="width: 150%; max-width: 600px; height: auto; display: block; margin: 0 auto; border-radius: 15px;">
+
+    <script>
+        const quizData = [
+            { q: "¿Cómo se deben entregar las botellas PET?", a: ["Sucias", "Con líquido", "Vacias y aplastadas"], c: 2 },
+            { q: "¿Qué hacer con las pilas usadas?", a: ["Tirarlas al bote", "Llevarlas a depósitos especiales", "Enterrarlas"], c: 1 },
+            { q: "¿De qué color es el contenedor de vidrio?", a: ["Verde", "Azul", "Amarillo"], c: 0 },
+            { q: "¿Qué material se recicla infinitamente?", a: ["Papel", "Aluminio", "Plástico"], c: 1 },
+            { q: "¿Qué significa 'Reducir'?", a: ["Comprar más", "Gastar menos recursos", "Hacer basura pequeña"], c: 1 },
+            { q: "¿Qué NO es reciclable?", a: ["Cartón limpio", "Servilletas con grasa", "Latas de jugo"], c: 1 },
+            { q: "¿Qué proceso crea abono natural?", a: ["Quema", "Compostaje", "Fundición"], c: 1 },
+            { q: "¿Mejor bolsa para el súper?", a: ["Bolsa de tela", "Bolsa de plástico", "Bolsa de papel"], c: 0 },
+            { q: "¿Para qué sirve el reciclaje?", a: ["Para gastar luz", "Para cuidar el planeta", "Para nada"], c: 1 },
+            { q: "¿Dónde está el acopio principal?", a: ["En el parque", "Cerca del CECyTEM", "En el mercado"], c: 1 }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            if (currentQuestion >= quizData.length) {
+                showResult();
+                return;
+            }
+
+            const data = quizData[currentQuestion];
+            document.getElementById('question-text').innerText = data.q;
+            document.getElementById('current-idx').innerText = currentQuestion + 1;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = "";
+
+            data.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-option';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            if (selected === quizData[currentQuestion].c) {
+                score += 10;
+                document.getElementById('puntos').innerText = score;
+            }
+            
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').style.display = "none";
+            const finalScreen = document.getElementById('final-screen');
+            finalScreen.style.display = "block";
+
+            const msg = document.getElementById('final-msg');
+            if(score === 100) {
+                document.getElementById('final-title').innerText = "🏆 ¡Perfecto!";
+                msg.innerText = "Eres un maestro del reciclaje. ¡100 puntos!";
+            } else if(score >= 70) {
+                document.getElementById('final-title').innerText = "👏 ¡Bien hecho!";
+                msg.innerText = "Lograste " + score + " puntos. ¡Sigue así!";
+            } else {
+                document.getElementById('final-title').innerText = "📚 ¡A estudiar!";
+                msg.innerText = "Sacaste " + score + " puntos. Revisa el buscador para aprender más.";
+            }
+        }
+            
+        
+        loadQuestion();
+    </script>
+</body>
+</html>
