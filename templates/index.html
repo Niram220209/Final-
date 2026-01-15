@@ -3,94 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReciclaApp | Dashboard Profesional</title>
+    <title>InnoCode | Sistema de Gestión Ambiental Integrado</title>
     <style>
         :root {
             --primary: #2ecc71;
             --dark: #1b5e20;
-            --bg: #f8f9fa;
+            --bg: #f0f2f5;
             --white: #ffffff;
-            --accent: #e8faf0;
             --text: #2d3436;
+            --accent-blue: #3498db;
         }
 
         body {
             font-family: 'Inter', 'Segoe UI', sans-serif;
             margin: 0;
-            background: linear-gradient(135deg, #f5f7fa 0%, #d6e0f0 100%);
+            background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
 
-       
         header {
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 15px 30px; border-radius: 20px;
-            backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
+            background: var(--dark); color: white;
+            padding: 15px 30px; border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
         }
 
-        .logo-box { display: flex; align-items: center; gap: 15px; }
-        .logo-img { height: 45px; width: auto; border-radius: 8px; }
+        .logo-box { display: flex; align-items: center; gap: 12px; }
+        .logo-img { height: 40px; border-radius: 5px; background: white; padding: 2px; }
 
-       
         .quick-access {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px; margin-bottom: 40px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px; margin-bottom: 30px;
         }
 
         .nav-card {
-            background: var(--white); border-radius: 18px; padding: 20px;
+            background: var(--white); border-radius: 12px; padding: 15px;
             text-decoration: none; color: var(--dark); text-align: center;
-            font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-weight: bold; transition: 0.3s; border-bottom: 4px solid var(--primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        .nav-card:hover { transform: translateY(-5px); background: var(--primary); color: white; }
+        .nav-card:hover { transform: translateY(-3px); background: var(--primary); color: white; }
 
         
-        .content-box {
-            background: var(--white); border-radius: 25px; padding: 35px;
-            margin-bottom: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; margin-bottom: 25px;
         }
 
-        h2 { color: var(--dark); border-left: 5px solid var(--primary); padding-left: 15px; margin-top: 0; }
+        .stat-card {
+            background: linear-gradient(135deg, var(--white) 0%, #f9f9f9 100%);
+            padding: 15px; border-radius: 12px; text-align: center;
+            border: 1px solid #e1e4e8;
+        }
+
+        .stat-card h3 { color: var(--primary); margin: 0; font-size: 1.5em; }
+        .stat-card p { margin: 5px 0 0; font-size: 0.85em; color: #636e72; font-weight: bold; }
 
         
-        .produce-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 20px;
+        .main-layout {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 25px;
         }
 
-        .info-card {
-            background: var(--accent); padding: 20px; border-radius: 15px; border-left: 4px solid var(--primary);
+        .content-section {
+            background: var(--white); border-radius: 15px; padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
 
-        
-        .action-list {
-            list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+        h2 { color: var(--dark); font-size: 1.4em; margin-bottom: 15px; border-left: 5px solid var(--primary); padding-left: 10px; }
+        h4 { color: var(--accent-blue); margin-top: 20px; margin-bottom: 10px; }
+
+        .info-block {
+            background: #f8f9fa; padding: 15px; border-radius: 10px;
+            margin-bottom: 15px; font-size: 0.95em;
         }
 
-        .action-item {
-            background: #fff; border: 1px solid #eee; padding: 15px; border-radius: 12px;
-            display: flex; align-items: center; gap: 10px;
+        .info-block b { color: #2d3436; }
+
+        .tag {
+            display: inline-block; background: #e8faf0; color: var(--dark);
+            padding: 2px 10px; border-radius: 20px; font-size: 0.75em;
+            font-weight: bold; margin-bottom: 8px;
         }
 
-        .check-icon { color: var(--primary); font-weight: bold; }
+        .logout-link { color: #e74c3c; text-decoration: none; font-size: 0.9em; display: block; text-align: center; margin-top: 30px; }
 
-        
-        .timeline {
-            display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px;
-        }
-
-        .step {
-            min-width: 200px; background: #fdfdfd; padding: 15px; border-radius: 15px; border: 1px solid #eee;
-        }
-
-        .step-num { color: var(--primary); font-weight: bold; font-size: 1.2em; }
-
-        .logout-link { color: #e74c3c; text-decoration: none; font-size: 0.9em; display: block; text-align: center; margin-top: 20px; }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -99,57 +101,76 @@
     <header>
         <div class="logo-box">
             <img src="{{ url_for('static', filename='images/Innocode Solutions Logo.jpeg') }}" alt="Logo" class="logo-img">
-            <h2 style="border:none; padding:0; margin:0; font-size: 1.4em;">InnoCode Solutions</h2>
+            <h2 style="border:none; padding:0; margin:0; font-size: 1.2em; color: white;">InnoCode Solutions</h2>
         </div>
-        <div style="text-align: right;">
-            <small>Bienvenido,</small> <strong>{{ current_user.username }}</strong>
+        <div>
+            <small>Terminal:</small> <strong>{{ current_user.username }}</strong>
         </div>
     </header>
 
     <nav class="quick-access">
-        <a href="{{ url_for('que_es_reciclaje') }}" class="nav-card"><span>♻️</span> ¿Qué es el Reciclaje?</a>
-        <a href="{{ url_for('busquedas') }}" class="nav-card">🔍 Buscador</a>
-        <a href="{{ url_for('mapa_contenedores') }}" class="nav-card">📍 Mapa Acopio</a>
+        <a href="{{ url_for('que_es_reciclaje') }}" class="nav-card">♻️ Educación</a>
+        <a href="{{ url_for('busquedas') }}" class="nav-card">🔍 Busqueda</a>
+        <a href="{{ url_for('mapa_contenedores') }}" class="nav-card">📍 Geo-Mapa</a>
         <a href="{{ url_for('campanas') }}" class="nav-card">📢 Campañas</a>
-        <a href="{{ url_for('juego_dinamico') }}" class="nav-card">🎮 Juego Trivia</a>
+        <a href="{{ url_for('juego_dinamico') }}" class="nav-card">🎮 Juego</a>
     </nav>
 
-    <section class="content-box">
-        <h2>¿Cómo se produce el reciclaje inteligente?</h2>
-        <div class="produce-grid">
-            <div class="info-card">
-                <h4>1. Clasificación en Origen</h4>
-                <p>Todo empieza en casa. Separar el PET, cartón y vidrio evita que los materiales se contaminen y pierdan su valor.</p>
+    <div class="stats-grid">
+        <div class="stat-card"><h3>1,000kg</h3><p>Papel salva 17 árboles</p></div>
+        <div class="stat-card"><h3>2,500L</h3><p>Agua ahorrada por c/ton</p></div>
+        <div class="stat-card"><h3>500 años</h3><p>Degradación del plástico</p></div>
+        <div class="stat-card"><h3>100%</h3><p>Reciclabilidad del Vidrio</p></div>
+    </div>
+
+    <div class="main-layout">
+        <div class="content-section">
+            <h2>🔬 Ciencia de Materiales</h2>
+            
+            <div class="info-block">
+                <span class="tag">POLÍMEROS</span><br>
+                <b>Clasificación Técnica (SPI):</b> El sistema de identificación de resinas separa plásticos del 1 al 7. El <b>PET (Tereftalato de polietileno)</b> es el más reciclado mundialmente para fibras textiles, mientras que el <b>PEAD (Polietileno de Alta Densidad)</b> se reutiliza en tuberías y envases industriales debido a su alta resistencia química.
             </div>
-            <div class="info-card">
-                <h4>2. Procesamiento Industrial</h4>
-                <p>Los centros de acopio trituran y lavan los materiales para convertirlos en pellets o materia prima lista para nuevas fábricas.</p>
+
+            <div class="info-block">
+                <span class="tag">TERMOLOGÍA</span><br>
+                <b>Proceso de Pirólisis:</b> Es la descomposición química de materia orgánica y todo tipo de materiales por calentamiento en ausencia de oxígeno. Este proceso avanzado permite recuperar hidrocarburos de plásticos no reciclables mecánicamente, cerrando el ciclo de la energía.
+            </div>
+
+            <div class="info-block">
+                <span class="tag">METALES</span><br>
+                <b>Ciclo del Aluminio:</b> Reciclar una lata de aluminio ahorra suficiente energía para mantener encendido un televisor por 3 horas. A diferencia del plástico, el aluminio y el acero pueden reciclarse infinitamente sin perder sus propiedades estructurales.
             </div>
         </div>
-    </section>
 
-    <section class="content-box">
-        <h2>El Viaje de tus Residuos</h2>
-        <div class="timeline">
-            <div class="step"><span class="step-num">01</span><br><strong>Planificación</strong><br><small>Diseño sustentable.</small></div>
-            <div class="step"><span class="step-num">02</span><br><strong>Recolección</strong><br><small>Hacia el acopio.</small></div>
-            <div class="step"><span class="step-num">03</span><br><strong>Limpieza</strong><br><small>Procesamiento puro.</small></div>
-            <div class="step"><span class="step-num">04</span><br><strong>Reintegración</strong><br><small>Nuevo producto.</small></div>
+        <div class="content-section">
+            <h2>📊 Gestión de Residuos Urbanos</h2>
+
+            <div class="info-block">
+                <b>Responsabilidad Extendida del Productor (REP):</b> Es un enfoque de política ambiental bajo el cual los productores aceptan la responsabilidad significativa —financiera y/o física— del tratamiento o eliminación de los productos post-consumo. InnoCode facilita este vínculo entre el ciudadano y la industria.
+            </div>
+
+            <div class="info-block">
+                <b>Impacto en Chimalhuacán:</b> La acumulación de residuos sólidos en canales y vía pública provoca inundaciones y focos de infección. Un sistema de reciclaje eficiente reduce la carga de los rellenos sanitarios locales, extendiendo su vida útil y mejorando la calidad del aire al evitar la quema de basura.
+            </div>
+
+            <h4>Impacto por Material:</h4>
+            <table style="width: 100; font-size: 0.85em; border-collapse: collapse;">
+                <tr style="border-bottom: 1px solid #ddd;"><td><b>Materia</b></td><td><b>T. Degradación</b></td><td><b>Ahorro Energía</b></td></tr>
+                <tr><td>Papel</td><td>2-6 semanas</td><td>60%</td></tr>
+                <tr><td>Aluminio</td><td>80-200 años</td><td>95%</td></tr>
+                <tr><td>Plástico</td><td>100-700 años</td><td>70%</td></tr>
+                <tr><td>Vidrio</td><td>Indefinido</td><td>40%</td></tr>
+            </table>
         </div>
+    </div>
+
+    <section class="content-section" style="margin-top:25px;">
+        <h2>🌱 El Compromiso InnoCode</h2>
+        <p style="font-size: 0.95em;">Nuestra plataforma no solo es un buscador; es un motor de cambio. Implementamos la <b>Economía Circular</b>, un modelo de producción y consumo que implica compartir, alquilar, reutilizar, reparar, renovar y reciclar materiales y productos existentes todas las veces que sea posible para crear un valor añadido.</p>
     </section>
 
-    <section class="content-box">
-        <h2>¿Qué podemos hacer nosotros?</h2>
-        <p>Pequeñas acciones generan grandes cambios en nuestra comunidad del CECyTEM.</p>
-        <div class="action-list">
-            <div class="action-item"><span class="check-icon">✓</span> Evitar el uso de bolsas de plástico de un solo uso.</div>
-            <div class="action-item"><span class="check-icon">✓</span> Aplastar las latas y botellas para ahorrar espacio.</div>
-            <div class="action-item"><span class="check-icon">✓</span> Participar en las campañas de recolección escolar.</div>
-            <div class="action-item"><span class="check-icon">✓</span> Informar a otros sobre los puntos de acopio.</div>
-        </div>
-    </section>
-
-    <a href="{{ url_for('logout') }}" class="logout-link">Cerrar sesión de {{ current_user.username }}</a>
+    <a href="{{ url_for('logout') }}" class="logout-link">Cerrar sesion {{ current_user.username }}</a>
 </div>
 
 </body>

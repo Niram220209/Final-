@@ -17,6 +17,25 @@
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f4f4; }
         .info-box { background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         h2 { color: #1b5e20; margin-top: 0; }
+
+        
+        .btn-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn-regresar {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-regresar:hover {
+            background-color: #2c3e50;
+        }
     </style>
 </head>
 <body>
@@ -28,20 +47,20 @@
     
     <div id="map"></div>
 
+    <div class="btn-container">
+        <a href="{{ url_for('index') }}" class="btn-regresar">Regresar al Inicio</a>
+    </div>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script>
-        
         const cecytemCoords = [19.4436, -98.9426];
-
-        
         var map = L.map('map').setView(cecytemCoords, 14);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap contributors'
         }).addTo(map);
 
-        
         var cecytemIcon = L.icon({
             iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
             shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
@@ -51,13 +70,11 @@
             shadowSize: [41, 41]
         });
 
-       
         L.marker(cecytemCoords, {icon: cecytemIcon}).addTo(map)
             .bindPopup("<b>CECyTEM Plantel Chimalhuacán</b><br>¡Punto de inicio!")
             .openPopup();
 
-        
-       const lugares = [
+        const lugares = [
             {
                 nombre: "Centro de Acopio Unión (Muy Cerca)",
                 coords: [19.4358, -98.9606],
@@ -90,7 +107,6 @@
             }
         ];
 
-        
         lugares.forEach(lugar => {
             L.marker(lugar.coords).addTo(map)
                 .bindPopup(`<b>${lugar.nombre}</b><br>${lugar.desc}`);
